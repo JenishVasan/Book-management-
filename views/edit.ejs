@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-5 shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">📚 Book Manager</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0 text-center">Update Book Details</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/update/<%= data._id %>" method="post">
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="bookName" name="bookName"
+                                    placeholder="Book Name" value="<%= data.bookName %>" required>
+                                <label for="bookName">Book Name</label>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="auther" name="auther"
+                                    placeholder="Author Name" value="<%= data.auther %>" required>
+                                <label for="auther">Author Name</label>
+                            </div>
+
+                            <div class="mb-3 input-group">
+                                <span class="input-group-text">$</span>
+                                <div class="form-floating">
+                                    <input type="number" class="form-control" id="price" name="price"
+                                        placeholder="Price" value="<%= data.price %>" required>
+                                    <label for="price">Price</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="categories" name="categories"
+                                    placeholder="Category" value="<%= data.categories %>" required>
+                                <label for="categories">Category</label>
+                            </div>
+
+                            <div class="mb-4 form-floating">
+                                <input type="number" class="form-control" id="pages" name="pages" placeholder="Pages"
+                                    value="<%= data.pages %>" required>
+                                <label for="pages">Pages</label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-warning fw-bold py-2">Update Book</button>
+                                <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

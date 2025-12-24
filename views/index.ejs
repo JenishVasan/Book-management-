@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .book-card {
+            width: 18rem;
+            transition: transform 0.2s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">📚 Book Manager</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0 text-center">Add New Book</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="/" method="post" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="bookName" name="bookName"
+                                            placeholder="Book Name" required>
+                                        <label for="bookName">Book Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="auther" name="auther"
+                                            placeholder="Author Name" required>
+                                        <label for="auther">Author Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <div class="form-floating">
+                                            <input type="number" class="form-control" id="price" name="price"
+                                                placeholder="Price" required>
+                                            <label for="price">Price</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="categories" name="categories"
+                                            placeholder="Category" required>
+                                        <label for="categories">Category</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="pages" name="pages"
+                                            placeholder="Pages" required>
+                                        <label for="pages">Pages</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="BookImg" class="form-label">Book Image</label>
+                                    <input type="file" class="form-control" id="BookImg" name="BookImg" required>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary w-50 py-2 fw-bold">Add Book</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-center mb-4 text-secondary">Book Collection</h2>
+
+
+        <div class="d-flex flex-wrap justify-content-center gap-4 mb-5">
+            <% if(data && data.length> 0){ %>
+                <% data.forEach(book=> { %>
+                    <div class="card book-card border-0 shadow-sm">
+                        <img src="<%= book.BookImg %>" class="card-img-top" alt="<%= book.bookName %>">
+                        <div class="card-body">
+                            <h5 class="card-title text-truncate" title="<%= book.bookName %>">
+                                <%= book.bookName %>
+                            </h5>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <%= book.auther %>
+                            </h6>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-success rounded-pill">$<%= book.price %></span>
+                                <span class="badge bg-info text-dark rounded-pill">
+                                    <%= book.categories %>
+                                </span>
+                            </div>
+                            <p class="card-text small text-muted"><i class="bi bi-book"></i>
+                                <%= book.pages %> Pages
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between p-3">
+                            <a href="/update/<%= book._id %>" class="btn btn-outline-warning btn-sm w-45">Update</a>
+                            <a href="/delete/<%= book._id %>" class="btn btn-outline-danger btn-sm w-45">Delete</a>
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <div class="alert alert-info text-center w-50" role="alert">
+                                No books found. Add one above!
+                            </div>
+                            <% } %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
